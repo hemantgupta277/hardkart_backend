@@ -35,10 +35,12 @@ export const authenticate =async(email,password)=>{
 
     if(email && password){
         const user = await Admin.findOne({email});
+        console.log(user);
         if(!user){
             return null
         }
         if(user.password===password){
+            console.log(user.email);
             return Promise.resolve({ email: email, password: password }); 
         }else{
             return null
